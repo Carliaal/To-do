@@ -1,0 +1,34 @@
+<div class="task">
+  <h1 class="task-name">{{ task.name }}</h1>
+
+  <h1 class="task-status">
+    {% if task.completed %}
+      ✅
+    {% else %}
+      ❌
+    {% endif %}
+  </h1>
+
+  <div class="task-priority">
+    {% if task.priority == 3 %}
+      🔴 Alta
+    {% elif task.priority == 2 %}
+      🟡 Media
+    {% else %}
+      🟢 Baja
+    {% endif %}
+  </div>
+
+  {% if task.responsible %}
+  <div class="task-responsible">
+    👤 {{ task.responsible.name }}
+  </div>
+  {% endif %}
+
+  <div class="task-actions">
+    <a href="{% url 'tasks:task-detail' task.slug %}" class="task-link">🔎</a>
+    <a href="{% url 'tasks:task-toggle' task.slug %}" class="task-link">🔄</a>
+    <a href="{% url 'tasks:task-edit' task.slug %}" class="task-link">✏️</a>
+    <a href="{% url 'tasks:task-delete' task.slug %}" class="task-link">🗑️</a>
+  </div>
+</div>

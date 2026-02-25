@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="types-container">
+    <div class="types">
+      {% for task_info in tasks_info.values %}
+        <a href="{% url task_info.url %}" class="{% if task_info.subtitle == subtitle %}active{% endif %}">{{ task_info.pill_name }}</a>
+      {% endfor %}
+      <a href="{% url 'tasks:responsible-add' %}">Añadir Responsables</a>
+    </div>
+  </div>
+  <br />
+  <a href="{% url 'tasks:task-add' %}" class="create-task">Crear Tarea</a>
+  <div class="tasks">
+    {% for task in tasks %}
+      {% include 'tasks/task/task-component.html' %}
+    {% empty %}
+      <h1>Nada que hacer. ¡Enhorabuena!</h1>
+    {% endfor %}
+  </div>
+{% endblock %}

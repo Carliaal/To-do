@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="task-detail-container">
+    <div class="task-detail">
+      <h1>{{ task.name }}</h1>
+      <p>{{ task.description }}</p>
+      <h1 class="task-status">
+        {% if task.completed %}
+          Completada
+        {% else %}
+          Pendiente
+        {% endif %}
+      </h1>
+      <p><b>Prioridad:</b>
+        {% if task.priority == 3 %}
+          🔴 Alta
+        {% elif task.priority == 2 %}
+          🟡 Media
+        {% else %}
+          🟢 Baja
+        {% endif %}
+      </p>
+      {% if task.responsible %}
+      <p><b>Responsable:</b> 👤 {{ task.responsible.name }}</p>
+      {% endif %}
+      <p><b>Creado:</b> {{ task.created_at }}</p>
+      <p>
+        <b>Última vez editado:</b>{% if task.created_at == task.updated_at %}
+          No ha sido editado
+        {% else %}
+          {{ task.updated_at }}
+        {% endif %}
+      </p>
+      <a href="{% url 'tasks:tasks-list' %}">Volver</a>
+    </div>
+  </div>
+{% endblock %}

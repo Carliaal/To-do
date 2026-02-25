@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="types-container">
+    <div class="types">
+      <a href="{% url 'tasks:tasks-list' %}">Tareas</a>
+      <a href="{% url 'tasks:responsible-list' %}" class="active">Responsables</a>
+    </div>
+  </div>
+  <br />
+  <a href="{% url 'tasks:responsible-add' %}" class="create-task">Crear Responsable</a>
+  <div class="tasks">
+    {% for responsible in responsibles %}
+      <div class="task">
+        <h1 class="task-name">{{ responsible.name }}</h1>
+        <p>{{ responsible.email }}</p>
+        <div class="task-actions">
+          <a href="{% url 'tasks:responsible-edit' responsible.id %}" class="task-link">✏️</a>
+          <a href="{% url 'tasks:responsible-delete' responsible.id %}" class="task-link">🗑️</a>
+        </div>
+      </div>
+    {% empty %}
+      <h1>No hay responsables. ¡Crea uno!</h1>
+    {% endfor %}
+  </div>
+{% endblock %}
